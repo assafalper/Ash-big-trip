@@ -9,7 +9,7 @@ button,label.b{font:inherit;color:inherit;border:3px solid #3d4a63;border-radius
 .blue{background:#cfe6f5}.red{background:#ffd5cc}.yel{background:#ffe9a8}.grn{background:#d6ecc9}
 .ava{width:84px;height:84px;border-radius:50%;border:4px solid #f2b233;object-fit:cover;background:#ffe9a8;display:inline-flex;align-items:center;justify-content:center;font-size:44px}
 .grid{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:8px}
-.card{height:min(17vh,120px);font-size:48px;min-width:0;background:repeating-linear-gradient(#aeb9c6 0 9px,#cbd3dc 9px 13px)}
+.card{height:min(10.5vh,110px);font-size:48px;min-width:0;background:repeating-linear-gradient(#aeb9c6 0 9px,#cbd3dc 9px 13px)}
 .card.up{background:#fff}.done{background:#d6ecc9!important}
 .pulse{animation:p 1.4s infinite}@keyframes p{50%{transform:scale(1.08);background:#ffe9a8}}
 .no{animation:n .4s}@keyframes n{50%{transform:translateX(8px);opacity:.5}}
@@ -69,7 +69,7 @@ d:['Just one more plane! What will we do on it?','You are such a big helper. Wha
 function show(title,html,q){run++;if(ac)hush();m.innerHTML=`<div class="row">${btn('🏠','home()')}<span class="big">${title}</span>${ava()}${btn('💬',`ask('${q}')`)}</div><div id="q"></div>${html}`;scrollTo(0,0)}
 function ask(k){const e=$('#q');e.innerHTML=e.innerHTML?'':`<div class="bubble">👩‍👦 ${rnd(Q[k])}</div>`}
 let rk;function rec(k){rk=k;$('#rec').value='';$('#rec').click()}
-$('#rec').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>300000)return alert('Please record a shorter clip (about 2 seconds).');const r=new FileReader();r.onload=()=>{S.clips[rk]=r.result;A();load(rk);save();rk.startsWith('he')?card():setup()};r.readAsDataURL(f)};
+$('#rec').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>300000)return alert('Please record a shorter clip (about 2 seconds).');const r=new FileReader();r.onload=()=>{S.clips[rk]=r.result;A();load(rk);save();card()};r.readAsDataURL(f)};
 $('#f').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const c=document.createElement('canvas'),n=Math.min(i.width,i.height);c.width=c.height=320;c.getContext('2d').drawImage(i,(i.width-n)/2,(i.height-n)/2,n,n,0,0,320,320);S.photo=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(u);save();home()};i.src=u};
 const PS=[['SFO','SAN FRANCISCO','🌉','#c0392b',-8],['JFK','NEW YORK','🗽','#2456a6',6],['Israel','ISRAEL · יִשְׂרָאֵל','🌴','#1e7d4f',-5]];
 let fresh='';
@@ -89,11 +89,11 @@ const stars=k=>'<div>'+'⭐'.repeat(S.lv[k]+1)+'</div>';
 
 /* memory garage */
 let G;
-function garage(){const n=[6,8,12,16][S.lv.g],v=['🚒','EX','🚜','🚚','✈️','🚁','🚓','🚑'].slice(0,n/2);G={c:mix([...v,...v]),o:[],left:n/2,combo:0,busy:0};
-show('🚪',stars('g')+`<div id="combo">&nbsp;</div><div class="grid" style="--c:${n==6?3:4}">${G.c.map((x,i)=>`<button class="card" id="c${i}" onclick="flip(${i})"></button>`).join('')}</div>`,'g')}
+function garage(){const n=[6,8,12,16,20,24,30][S.lv.g],v=mix(['🚒','EX','🚜','🚚','✈️','🚁','🚓','🚑','🚌','🚂','🚲','🚀','⛵','🚕','🛵']).slice(0,n/2);G={c:mix([...v,...v]),o:[],left:n/2,combo:0,busy:0};
+show('🚪',stars('g')+`<div id="combo">&nbsp;</div><div class="grid" style="--c:${n==6?3:n<20?4:5}">${G.c.map((x,i)=>`<button class="card" id="c${i}" onclick="flip(${i})"></button>`).join('')}</div>`,'g')}
 function flip(i){const e=$('#c'+i);if(G.busy||e.innerHTML)return;const v=G.c[i];e.innerHTML=ic(v);e.classList.add('up');sfx(v=='🚒'||v=='🚓'||v=='🚑'?'siren':v=='EX'||v=='🚜'?'dig':v=='✈️'||v=='🚁'?'jet':'horn');G.o.push(i);if(G.o.length<2)return;
 const [a,b]=G.o;G.busy=1;
-if(G.c[a]==G.c[b])later(()=>{[a,b].forEach(j=>$('#c'+j).classList.add('done'));$('#combo').textContent='🔥'.repeat(++G.combo);sfx('chime');G.o=[];G.busy=0;if(!--G.left){S.lv.g=Math.min(3,S.lv.g+1);save();later(garage,1600)}},600);
+if(G.c[a]==G.c[b])later(()=>{[a,b].forEach(j=>$('#c'+j).classList.add('done'));$('#combo').textContent='🔥'.repeat(++G.combo);sfx('chime');G.o=[];G.busy=0;if(!--G.left){S.lv.g=Math.min(6,S.lv.g+1);save();later(garage,1600)}},600);
 else later(()=>{[a,b].forEach(j=>{const c=$('#c'+j);c.innerHTML='';c.classList.remove('up')});G.combo=0;$('#combo').innerHTML='&nbsp;';G.o=[];G.busy=0},1300)}
 
 /* phonics */
@@ -160,7 +160,6 @@ Q.t=['Can you draw that letter in the air?','Whose name starts with A?'];
 
 /* guided recording, one letter at a time */
 const HOW={F:'fffff (teeth on lip, no "eff")',B:'b! (short, not "bee")',D:'d! (short, not "dee")',A:'aaa as in apple',M:'mmmmm (lips closed)',H:'hhh (just breath)',C:'k! (short, not "see")'};
-function setup(){show('⚙️',`<p>Child’s name</p><input maxlength="12" value="${(S.name||'').replace(/"/g,'')}" onchange="S.name=this.value.replace(/[<>&]/g,'').trim();save()" style="font:inherit;text-align:center;width:220px"><p>Photo</p><label class="b" for="f">📷</label><p>Record each sound in your own voice.</p>${Object.keys(L).map(k=>`<div class="row">${btn(k+(S.clips[k]?' ✓':''),`rec('${k}')`)}<span style="width:150px;font-size:16px">${HOW[k]||'its sound, not its name'}</span>${btn('▶',`say('${k}')`)}</div>`).join('')}<p>Moving to a new version? Save here, then load it there.</p><div class="row">${btn('💾 Save','backup()')}${btn('📂 Load',"$('#bk').click()")}</div><input id="bk" type="file" accept=".json,application/json" hidden onchange="restore(this.files[0])"><p>Version 2</p>`,'home')}
 /* home with a sky banner */
 function home(){const t=(i,w,f,c)=>`<button class="${c}" onclick="${f}" style="border:0;box-shadow:0 6px 0 #0002;padding:14px"><span style="font-size:58px">${i}</span><br><span style="font-size:22px">${w}</span></button>`;
 run++;if(ac)hush();
@@ -175,9 +174,9 @@ ${cl(30,45,1)}${cl(285,35,.8)}${cl(250,150,1.1)}${cl(20,158,.8)}
 <g fill="#8fd0f5"><circle cx="-30" cy="-2" r="6"/><circle cx="-8" cy="-2" r="6"/><circle cx="14" cy="-2" r="6"/><circle cx="36" cy="-2" r="6"/><path d="M60-9q16 1 20 12H62z"/></g></g>
 <text x="180" y="34" font-size="28" font-weight="900" text-anchor="middle" fill="#27406b">${S.name?S.name+'’s':'My'} Big Trip</text>
 <text x="335" y="110" font-size="30" text-anchor="middle">🌴</text></svg>
-<div class="row">${ava()}<span style="font-size:24px">SFO ✈ JFK ✈ Israel</span></div>
-<div class="grid" style="--c:2;gap:14px">${t('✏️','Trace',"choose('trace')",'grn')}${t('🔤','Letters',"choose('sound')",'yel')}${t('🎮','Games','games()','red')}${t('🗺️','Our flight','map()','blue')}${t('🛂','Passport','passport()','')}${t('⚙️','Grown-ups','setup()','')}</div>`;scrollTo(0,0)}
-function games(){show('🎮',`<div class="grid" style="--c:2">${[['🚪🚒','garage','Memory Garage','Find the matching pairs'],['🫧','bubbles','Trip Bubbles','Pop the pictures you see on top'],['🏁🔤','race','Letter Race','Spell the word and drive'],['🗣️א','hebrew','Hebrew Words','Listen and say it in Hebrew'],['✈️','sky','Sky Collector','Fly to collect numbers and words'],['🖍️','studio','Art Studio','Color or draw']].map(([i,f,n,d])=>btn(`<span style="display:block;line-height:1.25"><span style="display:block;font-size:42px;white-space:nowrap">${i}</span><span style="display:block;font-size:20px">${n}</span><span style="display:block;font-size:15px;font-weight:400">${d}</span></span>`,f+'()')).join('')}</div>`,'home')}
+<div class="row"><label for="f">${ava()}</label><span style="font-size:24px">SFO ✈ JFK ✈ Israel</span></div>
+<div class="grid" style="--c:2;gap:14px">${t('✏️','Trace',"choose('trace')",'grn')}${t('🔤','Letters',"choose('sound')",'yel')}${t('🎮','Games','games()','red')}${t('🗺️','Our flight','map()','blue')}${t('🛂','Passport','passport()','')}</div>`;scrollTo(0,0)}
+function games(){show('🎮',`<div class="grid" style="--c:2">${[['🚪🚒','garage','Memory Garage','Find the matching pairs'],['🫧','bubbles','Trip Bubbles','Pop the pictures you see on top'],['🏁🔤','race','Letter Race','Spell the word and drive'],['🗣️א','hebrew','Hebrew Words','Listen and say it in Hebrew'],['🚗🚧','jam','Traffic Jam','Slide cars so the red one gets out'],['🚒💦','fire','Fire Fighter','Drag the truck and spray the fires'],['✈️','sky','Sky Collector','Fly to collect numbers and words'],['🖍️','studio','Art Studio','Color or draw']].map(([i,f,n,d])=>btn(`<span style="display:block;line-height:1.25"><span style="display:block;font-size:42px;white-space:nowrap">${i}</span><span style="display:block;font-size:20px">${n}</span><span style="display:block;font-size:15px;font-weight:400">${d}</span></span>`,f+'()')).join('')}</div>`,'home')}
 
 /* flight map: estimated from the clock, works offline */
 const C=[['San Francisco',-122.4,37.6,'🌉'],['Salt Lake City',-112,40.8],['Denver',-104.7,39.9],['Chicago',-87.9,42],['New York',-73.8,40.6,'🗽'],['Halifax',-63.5,45],['St. John’s',-52.7,47.6],['Atlantic Ocean',-30,51,'🐳'],['Ireland',-8.9,52.7],['Paris',2.5,49],['Rome',12.5,41.9],['Athens',23.7,37.9],['Cyprus',33,35],['Israel',34.9,32,'🌴']];
@@ -213,9 +212,17 @@ function setT(i,v){if(!v)return;S.fl=[...(S.fl||DEF)];S.fl[i]=v;save()}
 Q.m=['What do you think is under our plane?','How many sleeps, or naps, until we land?'];
 /* letter race: right first letter goes forward, wrong goes one back */
 /* spelling race: tap the letters in order; a wrong tap goes one back */
-const V=[['CAR','🚗','car'],['BUS','🚌','bus'],['JET','✈️','jet'],['VAN','🚐','van'],['BOAT','⛵','boat'],['TRAIN','🚂','train'],['FIRETRUCK','🚒','fire truck']];
-let at=0,wi=0,got=0,wait=0;
-function race(){at=0;wi=0;turn()}
+/* seven levels, longer words each time; words are shuffled every race */
+const LV=['CAR🚗,BUS🚌,VAN🚐,JET✈️,CAT🐱,DOG🐶,SUN☀️,BED🛏️,HAT🎩,PIG🐷',
+'BOAT⛵,BIKE🚲,TAXI🚕,SHIP🚢,FISH🐟,DUCK🦆,FROG🐸,TREE🌳,STAR⭐,MOON🌙',
+'TRAIN🚂,TRUCK🚚,PLANE✈️,HOUSE🏠,APPLE🍎,WATER💧,PIZZA🍕,HORSE🐴,TIGER🐯',
+'ROCKET🚀,BANANA🍌,ORANGE🍊,MONKEY🐒,FLOWER🌸,CASTLE🏰,COOKIE🍪,RABBIT🐰,TURTLE🐢',
+'TRACTOR🚜,GIRAFFE🦒,DOLPHIN🐬,PENGUIN🐧,RAINBOW🌈,SCOOTER🛴,BALLOON🎈,OCTOPUS🐙',
+'AIRPLANE✈️,ELEPHANT🐘,DINOSAUR🦕,SANDWICH🥪,SUITCASE🧳,PASSPORT🛂,UMBRELLA☂️,FOOTBALL🏈',
+'FIRETRUCK🚒,AMBULANCE🚑,BUTTERFLY🦋,HELICOPTER🚁,STRAWBERRY🍓,MOTORCYCLE🏍️,WATERMELON🍉,PINEAPPLE🍍']
+.map(l=>l.split(',').map(t=>{const [,w,e]=t.match(/^([A-Z]+)(.+)$/);return[w,e,w.toLowerCase()]}));
+let at=0,wi=0,got=0,wait=0,V,rl=0;
+function race(l){rl=l??S.rl??0;S.rl=rl;save();V=mix(LV[rl]);at=0;wi=0;turn()}
 function turn(){wait=0;got=0;draw();later(()=>speak(V[wi][2]),300)}
 function track(){const P=[[40,155],[125,155],[210,155],[295,155],[295,55],[210,55],[125,55],[40,55]],R='M40 155H300C355 155 355 55 300 55H40';
 const road=(w,c,d='')=>`<path d="${R}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${d}"/>`;
@@ -227,12 +234,12 @@ ${[0,1,2,3].map(i=>`<rect x="${58+(i%2)*7}" y="${30+i*12.5}" width="7" height="1
 ${t(40,195,'🌉')}${t(40,24,'🌴')}${t(130,112,'🌳')}${t(175,115,'🏠')}${t(225,112,'🌲')}${t(80,112,'🌼',18)}
 <g ${flip}>${t(x,y+13,'🏎️',42)}</g></svg>`}
 function draw(){const [w,e,n]=V[wi];
-show('🏁',`<div id="tk">${track()}</div><div class="row">${btn(e+' 🔊',`speak('${n}')`,'big yel')}</div><div class="row" style="flex-wrap:nowrap;gap:3px">${[...w].map((c,i)=>`<span class="bubble" id="w${i}" style="margin:0;padding:2px 4px;opacity:.35;font-size:22px">${c}</span>`).join('')}</div><div class="row">${mix([...w]).map(c=>`<button class="tile" style="min-width:64px;min-height:64px" onclick="guess(this,'${c}')">${c}</button>`).join('')}</div>`,'r')}
+show('🏁',`<div class="row" style="gap:4px">${LV.map((_,i)=>`<button class="${i==rl?'sel':''}" style="min-width:44px;min-height:44px;font-size:20px;padding:0;border-radius:14px" onclick="race(${i})">${i+1}</button>`).join('')}</div><div id="tk">${track()}</div><div class="row">${btn(e+' 🔊',`speak('${n}')`,'big yel')}</div><div class="row" style="flex-wrap:nowrap;gap:3px">${[...w].map((c,i)=>`<span class="bubble" id="w${i}" style="margin:0;padding:2px 4px;opacity:.35;font-size:22px">${c}</span>`).join('')}</div><div class="row">${mix([...w]).map(c=>`<button class="tile" style="min-width:64px;min-height:64px" onclick="guess(this,'${c}')">${c}</button>`).join('')}</div>`,'r')}
 function guess(e,c){if(wait||e.disabled)return;const [w,,n]=V[wi];
 if(c!=w[got]){nope(e);at=Math.max(0,at-1);$('#tk').innerHTML=track();return}
 e.disabled=true;e.style.opacity=.3;$('#w'+got).style.opacity=1;got++;hush();tone(600,0,.12,'sine',.2,900);speak(c.toLowerCase());
 if(got<w.length)return;wait=1;at++;wi=(wi+1)%V.length;$('#tk').innerHTML=track();later(()=>speak(n),800);
-later(()=>{if(at<7)return turn();show('🏆',`<div style="font-size:90px">🏎️🌴🎉</div>${btn('🔁','race()','big grn')}`,'r');sfx('chime')},2400)}
+later(()=>{if(at<7)return turn();S.rl=Math.min(6,rl+1);save();show('🏆',`<div style="font-size:90px">🏎️🌴🎉</div>${btn(rl<6?'➡️':'🔁','race()','big grn')}`,'r');sfx('chime')},2400)}
 Q.r=['What sound does your name start with?','Which vehicle would you race to see family?'];
 /* Hebrew words: English, then syllables, then the whole word, then Ash says it */
 const HE=('🚗,car,מְ|כוֹ|נִית,me|kho|nit;🚒,fire truck,כַּ|בָּ|אִית,ka|ba|it;EX,excavator,מַחְ|פֵּר,makh|per;🚚,truck,מַ|שָּׂ|אִית,ma|sa|it;🚜,tractor,טְרַקְ|טוֹר,trak|tor;✈️,airplane,מָ|טוֹס,ma|tos;🚁,helicopter,מַ|סּוֹק,ma|sok;🚌,bus,אוֹ|טוֹ|בּוּס,o|to|bus;'+
@@ -274,9 +281,18 @@ const PG=[['🚗',p_('M45 75L70 40H130L158 75Z')+r_(20,75,165,40,14)+p_('M62 72L
 ['⛵',p_('M98 10V92H40Z')+p_('M108 30L160 92H108Z')+r_(98,10,10,88,1)+p_('M20 98H185L160 130H50Z')+p_('M5 130Q25 118 45 130T85 130T125 130T165 130T198 130V148H5Z')+c_(172,30,18)]];
 let ink='#e4574c';
 function pages(i){ink=ink||'#e4574c';show('🎨',`<div class="row">${PG.map((g,j)=>`<button class="${j==i?'sel':''}" style="min-width:56px;min-height:56px;font-size:30px" onclick="pages(${j})">${g[0]}</button>`).join('')}</div>
-<svg viewBox="-4 -4 208 158" onclick="paintPart(event)" style="width:100%;max-height:48vh;background:#fff;border:3px solid #3d4a63;border-radius:24px" fill="#fff" stroke="#3d4a63" stroke-width="2.5" stroke-linejoin="round">${PG[i][1]}</svg>
-<div class="row">${['#e4574c','#f28c28','#ffd23f','#6ab04c','#4a90d9','#8e6cc0','#f48fb1','#8b5a2b','#555','#fff'].map(c=>`<button class="${c==ink?'sel':''}" style="min-width:54px;min-height:54px;background:${c}" onclick="ink='${c}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));this.classList.add('sel')"></button>`).join('')}${btn('🗑️',`pages(${i})`)}</div>`,'studio')}
-function paintPart(e){const t=e.target;if(t.tagName=='svg')return;t.style.fill=ink;hush();tone(520,0,.12,'sine',.2,700)}
+<div class="row">${btn('🪣<br><small>Tap to fill</small>','mode(0,this)',brush?'':'sel')}${btn('🖌️<br><small>Paint</small>','mode(1,this)',brush?'sel':'')}</div>
+<svg id="pg" viewBox="-4 -4 208 158" onclick="paintPart(event)" style="touch-action:${brush?'none':'auto'};width:100%;max-height:48vh;background:#fff;border:3px solid #3d4a63;border-radius:24px" fill="#fff" stroke="#3d4a63" stroke-width="2.5" stroke-linejoin="round">${PG[i][1]}</svg>
+<div class="row">${['#e4574c','#f28c28','#ffd23f','#6ab04c','#4a90d9','#8e6cc0','#f48fb1','#8b5a2b','#555','#fff'].map(c=>`<button class="${c==ink?'sel':''}" style="min-width:54px;min-height:54px;background:${c}" onclick="ink='${c}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));this.classList.add('sel')"></button>`).join('')}${btn('🗑️',`pages(${i})`)}</div>`,'studio');brushOn()}
+let brush=0;
+function mode(n,b){brush=n;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('#pg').style.touchAction=n?'none':'auto'}
+/* free painting on the picture; multiply keeps the outlines visible */
+function brushOn(){const v=$('#pg');let line=null;
+const pt=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse());return q.x.toFixed(1)+' '+q.y.toFixed(1)};
+v.onpointerdown=e=>{if(!brush)return;v.setPointerCapture(e.pointerId);const a=pt(e);line=document.createElementNS('http://www.w3.org/2000/svg','path');line.setAttribute('d','M'+a+'L'+a);
+line.style.cssText=`fill:none;stroke:${ink};stroke-width:9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;mix-blend-mode:${ink=='#fff'?'normal':'multiply'}`;v.appendChild(line)};
+v.onpointermove=e=>{if(line)line.setAttribute('d',line.getAttribute('d')+'L'+pt(e))};v.onpointerup=v.onpointercancel=()=>line=null}
+function paintPart(e){const t=e.target;if(brush||t.tagName=='svg')return;t.style.fill=ink;hush();tone(520,0,.12,'sine',.2,700)}
 /* sky collector: drag the plane; collect numbers in order, or spell a word */
 const WD=[['CAR','🚗'],['BUS','🚌'],['CAT','🐱'],['SUN','☀️'],['BED','🛏️'],['MOM','👩'],['DAD','👨']];
 function sky(){const n=S.sk||0,isW=n%2==1,w=rnd(WD),goal=isW?[...w[0]]:[...Array([5,7,10][Math.min(2,n>>1)])].map((_,i)=>''+(i+1));
@@ -294,9 +310,46 @@ if(at==goal.length){S.sk=n+1;save();later(()=>{if(isW)speak(w[0].toLowerCase());
 else if(hit&&hit!=last)nope(hit);last=hit};
 box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);down=1;mv(e)};box.onpointermove=mv;box.onpointerup=box.onpointercancel=()=>down=0}
 Q.d=['What number comes next?','What do you see out of the window?'];
-/* carry photo, recordings and progress between versions */
-function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='ash-progress.json';a.click()}
-function restore(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.lv||!d.ok)throw 0;Object.assign(S,d);save();buf={};for(const k in S.clips){A();load(k)}home()}catch(e){alert('That is not a saved progress file.')}};r.readAsText(f)}
+/* traffic jam: drag cars along their lane until the red one reaches the flag */
+const JP=[["..B.FF..B.EHAAB.EHCC..GGD.....D.....",".BBGGC...FHCAA.FH.......EJ..DDEJ..II","EFFICCE.DIJJAADB.....B...GGB...HHH..","...EBB...EDGAA..DG.I....FIH..CF.H..C","FFB.....B.EGAA..EGC...EGC..DII.HHD..",".HHGG....FD.AA.FD.B...D.B.C.....CEE.","..FF....I.D.AAIGDCE..G.CEB...HEB...H",".GII...G.FF.AA.BD..C.BD..CE.D...EHH.",".........CFHAAGCFH..GEEEB.G...B...DD",".EEJ.....J.HAAGI.H..GIF..CD.F..CD.BB","......GG..EEAACB.H..CB.H.F..DD.F....","..CF....CFE.AA.FEHGGB..H..B..H..DDD.","...C..HHIC.FAAIG.F.B.G...B.DD..BEEE.","HHH.......FFAA.BGCD..BGCD...GC...EE.",".E.FJJ.E.FG.AA.FGC.BB..CI...DDIHH...","....BB....ECAA.DEC...DF...HHF.GG.II.","C.I...C.IGFFAAHGBD..H.BDJE....JE....","G.CBB.G.C...AAEFDIHHEFDI...F.I......",".BBBC...HHC.AA..C.I.FFDDIEEE...GGG..","HH..FFBB.D.IAA.D.IE..D..E..CC....GG.","..ECC...E.H.AA..H.DDDBB..GG...FFF...","D.....D.EC..AAECIH.GG.IH.JB.FF.JB...","DDB.....B.CCAAB..GHHEE.G...FFF...II.",".CCD..FFFD..AA.D...E.....EHH.G.BBIIG","EEC.....C...AADGB...DGB.HID..FHIJJ.F","..DD....HC..AAHCE.FB.GE.FB.GE.......","......GGGBF.AACBFD..CEED...H.D...H..","CC.B..IIDBE.AAD.EGF.D..GFHH.........","H..FF.H..D.EAACD.E..C....BIII..B.GGG","...EE....DG.AACDG...C.I.H...I.HBBBFF","...F..CCGF..AAGI..JJ.I..DDBB.H..EEEH","...FF..IIJHEAA.JHE.B..C..BDDC...GG..","...FHH...F.GAA...GDDEEE.C....BCII..B","..DHF.EEDHF.AADH.....BBG..CC.G......",".GG.....EJ.HAAEJCHIDDJC.IBB.FF......","........F.E.AAFGECDBFG.CDB.....HH...",".J.CC..J..I.AADFI...DFG...BBG..EEEHH","..........DEAA.BDECCHBDG..HFFG.III.G","..BBB....I..AAGI...HG.F.JHDDFEJCCC.E","EE.....CC...AAD.FB..DGFB...G.B..IIHH","C.DD..C...HFAAB.HFG.B.HFG..EEE......",".BB.....GC..AAGCDF.H..DF.H..DF...EEE",".BDDHG.B..HGAA...C.II..C..JEEEFFJ...","B.....B..GJJAA.GIE..DDIE..CCF.HH..F.","....E.BB..E.AADFJ.C.DFJ.CG.HHHCGIII.","GGHH.....FC.AAEFCDJJE.CD.III....BBB.",".......DDF.EAAHFCE..H.C.B.H.C.B...GG",".FCII..FCHJEAA.HJE....G...BBG..DD...",".CJJJ..C.GDIAA.GDIH...BEH.F.BE..F...",".CCC....G...AAG..D...EBDFFFEBH.....H"],["..BDDD..B.FFAA..GK.JE.GK.JE.CCIIIHH.",".D...I.D.HHIAA..JKF.GGJKF.ECBB..EC..","DDDJ....CJHHAAC..LI..KKLI.EE.F.BBGGF",".CCGGG...DDDAA..FB.IHHFB.IEEEK...JJK","..IIJJ.CCL..AAKLHD..KBHDFFFBH..GG.EE","...EEE.GGGFDAA.IFD.H.IF.JHBBBCJ....C",".EE.F.GG..F.AAJIFB.HJI.B.HDDD..CC...","K.HHFFK..DI.AA.DI.G..DBBG.EEE.JJ..CC",".DJJJ..D.E.KAAIE.KG.I.CHG.FFCH.BB.CH","I.EE..I.DL.CAADL.CF.GG..FKJJHHFK.BB.","FII...F.GE..AAGE.C...BBC..HDDJ..H..J","DDDHHHJJKFF.AAK...IBB..LIECCCLIE.GG.","LHCCCELHBKKEAAB..G..IDJG..IDJ..FF.J.","ELB.CCELBK..AA.K..DH.KFFDHJ..I.HJGGI","KGG.FFK.I.DDAAI.BJ.E..BJCE.HH.CLLL..","GDD...G.CBJHAACBJHFEKKJ.FEIII.F.....","...EED...BGDAA.BGH.FFCGH...CII..JJJ.","FF..CC.JJII.AAEBGK..EBGK.HHBDD......","H.IDB.H.IDBJAAG.BJF.GEEJF.....F...CC","IIEEEG.....GAAH.D.F.H.DCF.BB.C......","..FFFB..IKKBAAI.E.JJC.EDH.CG.DH..G.D","CFFEBJC..EBJAA..BJ.HHGG....I.....IDD","J...CCJ.KGGGAAKD..BEED..B..IHH...IFF","..GGKK.BBH.FAA.HDFJJCCD...E.DI..E..I","..DEE...D...AADC..JGGC.FJ.BBHFII..H.","F...CCF.....AAD.H...D.H..IE.GB.IE.GB",".FF.JJ..H.IIAAHBGC..DBGC..DBKK.EE.LL","..EGG...E.HIAA..HI..DDH.B.F.CCB.F...","KJJ..FKBBB.FAAG.....G.CC.ELIHH.ELIDD","GG..HH...CKDAA.CKDE.I.KDE.IJBB.FFJLL","FF.GG...ID.EAAIDJE.HH.J..CBBB..C....","GGLLD....HD.AAJHDEIIJ..EKCBB..KC.FFF","..C.JJ..CFFFAAGI.DKKGI.DBHH...B.EE..",".KBBB..KDJGGAADJI...D.I..FF.CCHHEE..",".IFFF..IJJC.AA.DC.GG.DE.HBBBE.H.....","...H.D...H.DAACE.B..CE.BG.C.FFG.II..","HHEGJB..EGJBAAE.F.....F.I.DD.CI....C",".CHH.B.CIEJBAAIEJ..DDD..F..GKKF..G..","EBB.DDE.LF..AALF....IIJJKKCCCHGGG..H","K.FF..K.G.HEAAG.HE.LCIJB.LCIJBDD..J.","..D.....D.EEAAH..BF.HC.BFKKCIJGG..IJ","..DCBB..DC..AA.I.G...IKGLLHIKEFFHJJE","G..LIIG.CLDDAACHF.J..HFBJE.KKBJE....","III.B..FFFB.AAG.E...G.ECKHH..CKJJDDC",".GGFF...E.H.AAE.HBCCC..B..IJJBDDI...","G..BBDG.IFJDAAIFJ..HHHCCKK....LL.EE.",".EEE.C..D.GCAADHGI.FBHGI.FB..I...JJ.","E....BE.GGJBAAH.J...HFC..IDFC..ID...","IJJC.KI.EC.KAAE..B.F.DDB.FHGGB..H...","C.FFIGC.JBIGAAJB....HB....H.EKDD..EK"],["G..D..G..D..AACDBHEJC.BHEJIIB.....FF","ILDDFJIL.EFJAA.E.GCCC..GK..H..KBBH..","JBBII.JFF.KEAAD.KE..DH..CCCH..GGG...","K.H...K.HJJDAAH.EDIB..E.IBCCCG.B.FFG",".FB.DE.FBIDEAABIDE...CC.H.JJ..H...GG","........GDDDAAGE..CC.EIBJFFHIBJ..HIB","....E.....EJAADCEJ.FDCIIBF.CHHB..GGG",".GGFF...EKICAAEKICH.EB.CH..BJJDD....","..I.H...I.HBAA.ELBKK.EL..JFGDD.JFGCC","DDD.F...G.F.AAG.FC..EE.CKBBJJHK..IIH","I.CEH.I.CEHFAA.L.F.K.L.D.KBBGDJJ..G.","DDD......I..AAHICGF.HBCGFEEB.G......",".D.CCF.DE..FAAEG....EGBB.JJG.K.IIHHK","...FF..GG.D.AA..D.HHBBDIJCKKKIJC..EE","..K..J..KD.JAA.D..FI.D..FIBEECGGBHHC",".HCCE..H.FE.AA.F.K.BBI.KD..ILJD.GGLJ",".BBB....GFLLAAGFEH.IK.EH.IKCC.DDD.JJ",".GDDB..GI.BKAAI.CK.HHFC...EF..JJE...","KKI.....IBBBAAJH..E.JHF.EDD.F.CCC.GG",".......FFFJ.AAC.JDEEC..DKHI.BBKHI.GG",".EJJ...EKDB.AAKDBH.GGFCH...FC.II....",".BBBDD..F.H.AAF.H.E.JJ.IEGGC.I...C..","DDD.BI...HBIAACH..J.CKKKJ.EEEFJ..GGF","........DDDIAAB.JICEBHJ.CEKHGG..KFF.",".....I..CDDIAACHE.JJJHEB.GFF.B.G....",".BE.JJ.BEF..AAEF..H.GGD.HCCCDK..IIIK","JJHDKK..HDEEAAH.C.IGFFC.IG....I.BB..","FJJG.DF..G.DAAI..D..ICC..BKEHH.BKE..","KFFIB.KHHIB.AADE....DE.G..C.JG..C.JG","HHKB....KB..AAK.CI...FCIJDDFE.J.GGE.","..HHH...II.FAABGEFLLBGE.KCCDD.KJJJ..","G..CCCG...HKAADBHKIIDB.K.LEJJ..LE.FF","B.FEEDB.FKKDAAFL.DJ..LCCJGGG..HHII..",".EEE....HHGDAABFGDK.BF..KCCJJI.LL..I","HHHG..BB.G..AAF.D..EF.D.IECCD.I.JJ..","I..H..I.BHE.AABDECFFBDEC.J.....J.GG.",".DBGGI.DBJJIAABE.....E.HFKK.LHFCCCLH","..IKKKDDI.JCAAH.JC.FHBB..F..GG...EEE","B.HHKJB.F.KJAAF.G.IIICGE.DDC.E...C.E","FFBE.G..BE.GAA.D.G.C.DH..CJJH...II..","BBGG......KIAA..KIHCCCKIH.EDFFLLEDJJ","JGG..HJ.KFEHAAKFEHL.C.BBL.C...II.DDD","..EEEJ..H.KJAAH.K.G.C.BBG.CIID..FFFD","...II....CKEAAHCKE.JHCG.DJFFG.D..BB.","..KGDD..KGBBAAC.LI.EC.LI.EFFFJ..HH.J",".KKDD.HHHJF.AA.JFI..C..I.BCEEI.BCGG.","DD..J..BBBJ.AAE.F..GE.F.IG..CCIHHKK.","J..GG.JDDKC.AAHKCI..H..IEEEBFL...BFL","FFG.D...GJDHAAGJ.HEE.J..B....KBIICCK","HE....HEKKJCAAGLJCI.GL.FI.DDDFI...BB"]];
+let J;
+function jam(t,i){S.j=S.j||[0,0,0];t=t??S.jt??0;i=(i??S.j[t])%JP[t].length;S.jt=t;const b=JP[t][i],N=Math.sqrt(b.length);J={t,i,N,b:[...b],done:0};
+show('🚧',`<div class="row">${['🟡<br><small>Medium</small>','🟠<br><small>Hard</small>','🔴<br><small>Extra hard</small>'].map((n,k)=>`<button class="${k==t?'sel':''}" style="font-size:17px;min-width:100px;min-height:60px" onclick="jam(${k})">${n}</button>`).join('')}</div><div>Puzzle ${i+1} of ${JP[t].length}</div>
+<div style="padding-right:28px"><div id="jb" style="position:relative;width:min(100%,56vh);aspect-ratio:1;margin:auto;background:#d7dbe2;border:4px solid #3d4a63;border-radius:12px;touch-action:none"></div></div><div class="row">${btn('🔁',`jam(${t},${i})`)}</div>`,'j');cars()}
+function cars(){const{N,b}=J,box=$('#jb'),u=100/N,row=b.indexOf('A')/N|0;
+box.innerHTML=`<span style="position:absolute;left:100%;top:${row*u+u/4}%;font-size:26px">🏁</span>`;
+[...new Set(b)].filter(v=>v!='.').forEach(v=>{const c=b.flatMap((x,i)=>x==v?[i]:[]),h=c[1]-c[0]==1,L=c.length,d=document.createElement('div'),k=v.charCodeAt()-65;
+d.dataset.v=v;d.style.cssText=`position:absolute;left:${c[0]%N*u}%;top:${(c[0]/N|0)*u}%;width:${(h?L:1)*u}%;height:${(h?1:L)*u}%;border:4px solid #d7dbe2;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px;background:${k?['#4a90d9','#f2b233','#6ab04c','#8e6cc0','#f48fb1','#4db6ac','#a1887f'][k%7]:'#e4393c'}`;
+d.textContent=k?(L>2?'🚌':['🚙','🚚','🚜','🚕'][k%4]):'🚗';
+let at=null;d.onpointerdown=e=>{d.setPointerCapture(e.pointerId);at=h?e.clientX:e.clientY};
+d.onpointermove=e=>{if(at==null)return;const size=box.clientWidth/N,m=(h?e.clientX:e.clientY)-at;if(Math.abs(m)<size*.6)return;const dir=Math.sign(m);if(slide(v,dir)){at+=dir*size;const f=J.b.indexOf(v);d.style.left=f%N*u+'%';d.style.top=(f/N|0)*u+'%';won()}else at=h?e.clientX:e.clientY};
+d.onpointerup=d.onpointercancel=()=>at=null;box.appendChild(d)})}
+function slide(v,dir){const{N,b}=J;if(J.done)return false;const c=b.flatMap((x,i)=>x==v?[i]:[]),h=c[1]-c[0]==1,n=c.map(i=>i+dir*(h?1:N));
+if(n.some((i,k)=>i<0||i>=N*N||(h&&(i/N|0)!=(c[k]/N|0))||(b[i]!='.'&&b[i]!=v)))return false;c.forEach(i=>b[i]='.');n.forEach(i=>b[i]=v);return true}
+function won(){const{N,b,t,i}=J,row=b.indexOf('A')/N|0;if(J.done||b[row*N+N-1]!='A')return;J.done=1;S.j[t]=(i+1)%JP[t].length;let nt=t;if(i==JP[t].length-1&&t<2){nt=t+1}save();sfx('chime');later(()=>jam(nt),1600)}
+Q.j=['Which car is in the way?','What could we try first?'];
+/* fire fighter: falling fires shrink under the water; speed rises slowly, no game over */
+let FF;
+function fire(){show('🚒',`<div id="fc" style="font-size:28px">🔥 0 ✅</div><canvas id="cv" style="height:62vh;background:#cfe6f5"></canvas>`,'f');
+const c=$('#cv');c.width=c.clientWidth;c.height=c.clientHeight;const x=c.getContext('2d'),W=c.width,H=c.height,r=run;
+FF={t:0,out:0,tx:W/2,down:0,fires:[],drops:[],gap:1,shot:0,hiss:0};const F=FF;
+const aim=e=>{const b=c.getBoundingClientRect();F.tx=Math.max(35,Math.min(W-35,(e.clientX-b.left)*W/b.width))};
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);F.down=1;aim(e)};c.onpointermove=e=>{if(F.down)aim(e)};c.onpointerup=c.onpointercancel=()=>F.down=0;
+const em=(v,px,py,z)=>{x.font=z+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#000';x.fillText(v,px,py)};
+let last;(function frame(now){if(r!=run)return;const dt=Math.min(.05,(now-(last??now))/1000||0);last=now;F.t+=dt;
+/* about 16 seconds to fall at first; top speed only after 4 minutes */
+const v=H*(.055+.11*Math.min(1,F.t/240));
+F.gap-=dt;if(F.gap<=0&&F.fires.length<4){F.fires.push({x:40+Math.random()*(W-80),y:25,hp:6});F.gap=Math.max(2,4.5-F.t/80)}
+F.shot-=dt;if(F.down&&F.shot<=0){F.drops.push({x:F.tx,y:H-70});F.shot=.09;if((F.hiss-=1)<0){sfx('water');F.hiss=3}}
+x.clearRect(0,0,W,H);x.fillStyle='#d6ecc9';x.fillRect(0,H-24,W,24);
+F.fires.forEach(f=>{f.y+=v*dt;em('🔥',f.x,f.y,28+f.hp*7)});
+F.drops=F.drops.filter(d=>{d.y-=H*.9*dt;const f=F.fires.find(f=>f.hp>0&&f.y>45&&Math.abs(f.x-d.x)<38&&Math.abs(f.y-d.y)<34);
+if(f){if(--f.hp==0){F.out++;$('#fc').textContent='🔥 '+F.out+' ✅';tone(600,0,.2,'sine',.2,900)}return false}
+x.fillStyle='#2f8fd8';x.beginPath();x.arc(d.x+Math.random()*6-3,d.y,7,0,7);x.fill();return d.y>0});
+F.fires=F.fires.filter(f=>{if(f.hp>0&&f.y<H-40)return true;em(f.hp>0?'💨':'✨',f.x,f.y,40);return false});
+em('🚒',F.tx,H-40,60);if(!F.down&&F.t<8)em('👆',F.tx,H-105,40);
+requestAnimationFrame(frame)})(performance.now())}
+Q.f=['Which fire is closest?','You are a great helper. What does a firefighter wear?'];
 home();
 if('serviceWorker' in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js');
 </script></body></html>
